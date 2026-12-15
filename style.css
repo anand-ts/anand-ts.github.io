@@ -574,29 +574,47 @@ footer a:first-child {
 #about > div:first-child p {
   margin-top: 16px;
 }
-/* Keep each demonstration after its description in the reading order. */
-@media print, screen and (min-width: 761px) {
-  #city {
-    display: block;
-  }
-  #city .story {
-    display: grid;
-    grid-template-columns: 29% 3% 23% 7% minmax(0,1fr);
-    grid-template-rows: 1fr auto auto 1fr;
-  }
-  .city-copy { grid-column: 5; grid-row: 2; }
-  .city-web + .city-copy { grid-row: 3; }
-  #city figure { grid-row: 1/-1; align-self: center; }
-  .city-web { grid-column: 1; }
-  .city-app { grid-column: 3; }
+#city { display: block; }
+#city .story {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  grid-auto-flow: column;
+  column-gap: clamp(14px, 5vw, 72px);
+  container-type: inline-size;
 }
-@media screen and (min-width:761px) and (max-width:970px) {
-  #city .story { grid-template-columns: 27% 2% 22% 5% minmax(0,1fr); }
-  #city figcaption { font-size: 11px; }
+#city h2 {
+  font-size: clamp(25px, 7.7vw, 56px);
+  margin: 18px 0 28px;
+  scroll-margin-top: 70px;
+}
+#city figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+#city .daylight { width: min(100%, 360px); }
+#city .recording, #city .city-app > video {
+  width: min(100%, 276px, calc(28.8cqw + 48px));
+}
+#city figcaption { justify-content: center; text-align: center; }
+#city p { margin: 22px 0 0; }
+@media screen and (max-width: 760px) {
+  #city .story { column-gap: 4vw; }
+  #city .daylight label, #city #day, #city figcaption { font-size: clamp(10px, 2.7vw, 12px); }
+  #city .daylight label { margin-top: 9px; flex-wrap: wrap; }
+  #city h2 { margin-bottom: 18px; }
+  #city p { font-size: clamp(14px, 3.8vw, 16px); line-height: 1.47; overflow-wrap: anywhere; }
 }
 @media print {
-  #city { display:flex; align-items:center; }
-  #city .story { width:100%; grid-template-columns: 29% 2% 23% 6% minmax(0,1fr); }
+  #city { padding-top: 89px; }
+  #city .story { column-gap: 48px; }
+  #city h2 { font-size: 40px; margin: 10px 0 16px; }
+  #city .daylight { width: 230px; }
+  #city .recording { width: 178px; }
+  #city p { font-size: 16px; margin-top: 16px; line-height: 1.4; }
 }
 #city .recording {
   overflow: hidden;
@@ -640,10 +658,6 @@ footer a:first-child {
   .type-art {
     margin-top: 32px;
   }
-  .city-web { max-width: 420px; margin-inline: auto; }
-  .city-app { width: min(90%,310px); margin-inline: auto; }
-  #city #tanzel { scroll-margin-top: 24px; margin-top: 48px; }
-  #city figcaption { justify-content: center; }
   #hour { min-height: 28px; }
 }
 #eht video {
@@ -831,7 +845,4 @@ footer a:first-child {
 }
 
 #work { flex-wrap:wrap; gap:12px 2vw; }
-#tanzel { margin-top:32px; scroll-margin-top:165px; }
-#city h2 { margin-bottom:12px; }
 @media screen and (max-width:1000px) { #work h2 { width:100%; } }
-@media print { #city h2 {font-size:45px} }
