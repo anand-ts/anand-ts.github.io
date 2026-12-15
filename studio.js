@@ -5,7 +5,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const theme = $("#theme");
 theme.hidden = false;
 theme.onclick = () => {
-  root.classList.toggle("dark");
+  theme.setAttribute("aria-pressed", String(root.classList.toggle("dark")));
   tint();
   renderType();
 };
@@ -94,6 +94,7 @@ const { sin, cos, PI } = Math;
 let turn = 0.15,
   tilt = 0.45,
   playing = !reduced.matches,
+  explicitlyPaused = false,
   visible = false,
   drag;
 const letters = [],
@@ -200,8 +201,14 @@ function playback() {
 }
 pause.onclick = () => {
   playing = !playing;
+  explicitlyPaused = !playing;
   playback();
 };
+reduced.addEventListener("change", () => {
+  if (reduced.matches && portraitFrame) drawPortrait(false);
+  playing = !reduced.matches && !explicitlyPaused;
+  playback();
+});
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   playback();
@@ -355,9 +362,11 @@ function setupDemo(id, open, close, active = false) {
   const toggle = section.querySelector(".switch"),
     caption = section.querySelector("figcaption span");
   const original = caption.textContent;
+  toggle.setAttribute("aria-controls", panel.id);
   function show() {
     video.pause();
     if (id === "#dancer" && !active) stopSound();
+    toggle.setAttribute("aria-expanded", String(active));
     panel.hidden = !active;
     video.hidden = active;
     if (video.parentElement.classList.contains("recording")) video.parentElement.hidden = active;
@@ -452,7 +461,10 @@ paper.onkeydown = (e) => {
     point[1] / 3.46 +
     "%,white 3px,transparent 4px)";
 };
-paper.onkeyup = paper.onblur = () => {
+paper.onkeyup = (e) => {
+  if (e.key === " ") painting = false;
+};
+paper.onblur = () => {
   painting = false;
   paper.style.background = "";
 };

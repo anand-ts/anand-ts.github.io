@@ -332,8 +332,8 @@ footer a:first-child:hover {
   gap: 10px;
 }
 #palette button {
-  width: 21px;
-  height: 21px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
 }
 #palette [aria-pressed="true"] {
@@ -574,16 +574,29 @@ footer a:first-child {
 #about > div:first-child p {
   margin-top: 16px;
 }
-.screens {
-  display: grid;
-  grid-template-columns: 53% 42%;
-  align-items: center;
-  gap: 5%;
+/* Keep each demonstration after its description in the reading order. */
+@media print, screen and (min-width: 761px) {
+  #city {
+    display: block;
+  }
+  #city .story {
+    display: grid;
+    grid-template-columns: 29% 3% 23% 7% minmax(0,1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+  }
+  .city-copy { grid-column: 5; grid-row: 2; }
+  .city-web + .city-copy { grid-row: 3; }
+  #city figure { grid-row: 1/-1; align-self: center; }
+  .city-web { grid-column: 1; }
+  .city-app { grid-column: 3; }
 }
-.screens img,
-.screens video {
-  width: 100%;
-  height: auto;
+@media screen and (min-width:761px) and (max-width:970px) {
+  #city .story { grid-template-columns: 27% 2% 22% 5% minmax(0,1fr); }
+  #city figcaption { font-size: 11px; }
+}
+@media print {
+  #city { display:flex; align-items:center; }
+  #city .story { width:100%; grid-template-columns: 29% 2% 23% 6% minmax(0,1fr); }
 }
 #city .recording {
   overflow: hidden;
@@ -627,13 +640,11 @@ footer a:first-child {
   .type-art {
     margin-top: 32px;
   }
-  .daylight label,
-  #day {
-    font-size: 11px;
-  }
-  #city figcaption {
-    font-size: 11px;
-  }
+  .city-web { max-width: 420px; margin-inline: auto; }
+  .city-app { width: min(90%,310px); margin-inline: auto; }
+  #city #tanzel { scroll-margin-top: 24px; margin-top: 48px; }
+  #city figcaption { justify-content: center; }
+  #hour { min-height: 28px; }
 }
 #eht video {
   aspect-ratio: 1736/1080;

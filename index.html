@@ -15,9 +15,9 @@
   <a class="signature" href="#top">anand tsogtjargal<span>_</span></a>
   <nav aria-label="Main">
     <a href="#work">work</a><a href="#about">about</a>
-    <a href="Anand-Tsogtjargal-Portfolio.pdf" download>pdf ↓</a>
+    <a href="Anand-Tsogtjargal-Portfolio.pdf" aria-label="Download portfolio PDF" download>pdf ↓</a>
     <a href="https://github.com/anand-ts">github ↗</a>
-    <button id="theme" aria-label="Switch color theme" title="Switch color theme" hidden>◐</button>
+    <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Switch color theme" hidden>◐</button>
   </nav>
 </header>
 <main>
@@ -53,24 +53,29 @@
   </article>
   <article id="city">
     <div class="story">
-      <div class="meta">02 &nbsp; · &nbsp; 2026 &nbsp; / &nbsp; ulaanbaatar</div>
-      <h2>unuudur.bid</h2>
-      <p>unuudur.bid (<span lang="mn">өнөөдөр бид</span> · today.we) helps people find restaurants, events and activities in Ulaanbaatar and make reservations. I built search that matches place names in Latin and Cyrillic scripts. The interface changes color with the time of day.</p>
-      <h2 id="tanzel">Tanzel</h2>
-      <p>Tanzel is an iOS app for finding nightlife events and buying tickets in Ulaanbaatar. I built the scheduling logic that groups events from 10 p.m. to 5 a.m. under the same night.</p>
-    </div>
-    <figure>
-      <div class="screens">
+      <div class="city-copy">
+        <div class="meta">02 &nbsp; · &nbsp; 2026 &nbsp; / &nbsp; ulaanbaatar</div>
+        <h2>unuudur.bid</h2>
+        <p>unuudur.bid (<span lang="mn">өнөөдөр бид</span> · today.we) helps people find restaurants, events and activities in Ulaanbaatar and make reservations. I built search that matches place names in Latin and Cyrillic scripts. The interface changes color with the time of day.</p>
+      </div>
+      <figure class="city-web">
         <div class="daylight">
           <img id="unuudur" src="media/unuudur-13.png" alt="unuudur.bid showing its midday greeting in Mongolian" width="840" height="942">
           <label for="hour">unuudur.bid <output id="time" for="hour">13:00</output></label>
           <input id="hour" aria-label="Preview unuudur.bid at different times of day" type="range" min="0" max="7" value="2" hidden>
           <span id="day">friday · midday</span>
         </div>
-        <video muted loop playsinline controls preload="none" poster="media/tanzel.png" src="media/tanzel.mp4" aria-label="Tanzel event carousel with demo listings on iOS, silent"></video>
+        <figcaption>unuudur.bid · mobile web</figcaption>
+      </figure>
+      <div class="city-copy">
+        <h2 id="tanzel">Tanzel</h2>
+        <p>Tanzel is an iOS app for finding nightlife events and buying tickets in Ulaanbaatar. I built the scheduling logic that groups events from 10 p.m. to 5 a.m. under the same night.</p>
       </div>
-      <figcaption><span>unuudur.bid · mobile web</span><span>Tanzel · iOS demo listings</span></figcaption>
-    </figure>
+      <figure class="city-app">
+        <video muted loop playsinline controls preload="none" poster="media/tanzel.png" src="media/tanzel.mp4" aria-label="Tanzel event carousel with demo listings on iOS, silent"></video>
+        <figcaption>Tanzel · iOS demo listings</figcaption>
+      </figure>
+    </div>
   </article>
   <article id="bansh">
     <div class="story">
@@ -81,7 +86,7 @@
       <div class="links"><a href="https://github.com/anand-ts/bansh">source ↗</a><a href="https://github.com/anand-ts/bansh/blob/main/CHANGELOG.md">release notes ↗</a></div>
     </div>
     <figure>
-      <div class="demo typing" hidden>
+      <div id="typing-demo" class="demo typing" hidden>
         <label for="keys">latin keys <span>↙ edit this line</span></label>
         <input id="keys" type="text" value="sain baina uu?" maxlength="22" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off">
         <label for="letters">mongolian cyrillic</label>
@@ -118,7 +123,7 @@
       <div class="links"><a href="https://github.com/anand-ts/terminal-painter">source ↗</a></div>
     </div>
     <figure>
-      <div class="demo paint" hidden>
+      <div id="paint-demo" class="demo paint" hidden>
         <canvas width="760" height="346" tabindex="0" aria-label="Drawing surface. Drag to draw, or use arrow keys and hold Space to paint."></canvas>
         <div class="tools">
           <div id="palette" role="group" aria-label="Brush color"></div>
@@ -139,7 +144,7 @@
       <div class="links"><a href="https://github.com/anand-ts/dancer">source ↗</a></div>
     </div>
     <figure>
-      <div class="demo sound" hidden>
+      <div id="sound-demo" class="demo sound" hidden>
         <canvas width="800" height="380" aria-label="Live spectrum of a synthesized arpeggio"></canvas>
         <div class="tools"><button id="play">▷ play sound</button><button id="view">switch to circle</button></div>
       </div>
