@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Anand Tsogtjargal — software, machine learning, and experiments in drawing and sound.">
+  <title>Anand Tsogtjargal — Selected work</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="media/portrait.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body id="top">
+<header>
+  <a class="signature" href="#top">anand tsogtjargal<span>_</span></a>
+  <nav aria-label="Main">
+    <a href="#work">work</a><a href="#about">about</a>
+    <a href="Anand-Tsogtjargal-Portfolio.pdf" download>pdf ↓</a>
+    <a href="https://github.com/anand-ts">github ↗</a>
+    <button id="theme" aria-label="Switch color theme" title="Switch color theme" hidden>◐</button>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <div class="hello">
+      <h1>hi, i’m <em>anand.</em></h1>
+      <p>i learned to code at georgia tech. i graduated in december 2024 with a degree in computer science.</p>
+      <p>i work on software for scientific research, language and music. i’m also interested in machine learning and computer vision.</p>
+      <p>outside of programming, i like looking at art.</p>
+    </div>
+    <figure class="portrait">
+      <canvas width="762" height="1640" role="img" aria-label="A line portrait of Anand Tsogtjargal, traced from his original drawing">Anand Tsogtjargal</canvas>
+      <figcaption><button hidden id="redraw">↻ draw again</button></figcaption>
+    </figure>
+    <div class="print-only cover-note">anand tsogtjargal &nbsp; / &nbsp; selected work 2023–2026<br>media arts and sciences &nbsp; / &nbsp; <a href="https://anand-ts.github.io/">anand-ts.github.io</a> &nbsp; / &nbsp; <a href="mailto:antka_00@icloud.com">antka_00@icloud.com</a></div>
+  </section>
+  <nav id="work" class="index" aria-label="Selected work">
+    <h2>selected work</h2>
+    <a href="#eht">EHT</a><a href="#city">unuudur.bid</a><a href="#tanzel">Tanzel</a><a href="#bansh">Bansh</a><a href="#canvas">InsightCanvas</a><a href="#painter">Terminal Painter</a><a href="#dancer">Dancer</a>
+  </nav>
+  <article id="eht">
+    <div class="story">
+      <div class="meta">01 &nbsp; · &nbsp; 2023–25 &nbsp; / &nbsp; georgia tech</div>
+      <h2>EHT Weather Analytics Platform</h2>
+      <p>I built this web application for the Black Hole Astrophysics Group at Georgia Tech. It brings together more than 17 years of weather data from seven Event Horizon Telescope sites.</p>
+      <p>Researchers can compare temperature, humidity and wind across sites, inspect changes over time and export graphs.</p>
+      <div class="links"><a href="https://github.com/anand-ts/eht-weather-analytics-platform">source ↗</a></div>
+    </div>
+    <figure>
+      <video muted loop playsinline controls preload="none" poster="media/weather.jpg" src="media/weather.mp4" aria-label="Exploring the weather platform across sites and variables, silent"></video>
+      <figcaption>event horizon telescope · multi-site comparison</figcaption>
+    </figure>
+  </article>
+  <article id="city">
+    <div class="story">
+      <div class="meta">02 &nbsp; · &nbsp; 2026 &nbsp; / &nbsp; ulaanbaatar</div>
+      <h2>unuudur.bid</h2>
+      <p>unuudur.bid (<span lang="mn">өнөөдөр бид</span> · today.we) helps people find restaurants, events and activities in Ulaanbaatar and make reservations. I built search that matches place names in Latin and Cyrillic scripts. The interface changes color with the time of day.</p>
+      <h2 id="tanzel">Tanzel</h2>
+      <p>Tanzel is an iOS app for finding nightlife events and buying tickets in Ulaanbaatar. I built the scheduling logic that groups events from 10 p.m. to 5 a.m. under the same night.</p>
+    </div>
+    <figure>
+      <div class="screens">
+        <div class="daylight">
+          <img id="unuudur" src="media/unuudur-13.png" alt="unuudur.bid showing its midday greeting in Mongolian" width="840" height="942">
+          <label for="hour">unuudur.bid <output id="time" for="hour">13:00</output></label>
+          <input id="hour" aria-label="Preview unuudur.bid at different times of day" type="range" min="0" max="7" value="2" hidden>
+          <span id="day">friday · midday</span>
+        </div>
+        <video muted loop playsinline controls preload="none" poster="media/tanzel.png" src="media/tanzel.mp4" aria-label="Tanzel event carousel with demo listings on iOS, silent"></video>
+      </div>
+      <figcaption><span>unuudur.bid · mobile web</span><span>Tanzel · iOS demo listings</span></figcaption>
+    </figure>
+  </article>
+  <article id="bansh">
+    <div class="story">
+      <div class="meta">03 &nbsp; · &nbsp; 2026 &nbsp; / &nbsp; macOS</div>
+      <h2>Bansh <i lang="mn">Банш</i></h2>
+      <p>Bansh is a macOS input method for typing Mongolian Cyrillic on a Latin keyboard. It converts letters as you type. For example, <b>sh</b> becomes <b lang="mn">ш</b>.</p>
+      <p>I built the conversion rules to account for Mongolian vowel harmony, including when you edit a word. A reference window shows all 62 input forms.</p>
+      <div class="links"><a href="https://github.com/anand-ts/bansh">source ↗</a><a href="https://github.com/anand-ts/bansh/blob/main/CHANGELOG.md">release notes ↗</a></div>
+    </div>
+    <figure>
+      <div class="demo typing" hidden>
+        <label for="keys">latin keys <span>↙ edit this line</span></label>
+        <input id="keys" type="text" value="sain baina uu?" maxlength="22" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off">
+        <label for="letters">mongolian cyrillic</label>
+        <output id="letters" for="keys" lang="mn">сайн байна уу?</output>
+        <div class="presets">try <button>sain baina uu?</button><button>nom</button><button>qdor</button><button>bansh id'ye</button></div>
+      </div>
+      <video muted loop playsinline controls preload="none" poster="media/bansh.jpg" src="media/bansh.mp4" aria-label="Bansh typing two lines in a native Mac editor, silent"></video>
+      <figcaption><span class="screen-only">“sain baina uu?” means “hello.”</span><span class="print-only">“sain baina uu?” means “hello.”</span><button class="switch" hidden>▷ mac demo</button></figcaption>
+
+    </figure>
+  </article>
+
+  <article id="canvas">
+    <div class="story">
+      <div class="meta">04 &nbsp; · &nbsp; 2026 &nbsp; / &nbsp; single-user prototype</div>
+      <h2>InsightCanvas</h2>
+      <p>InsightCanvas is a workspace for organizing PDFs, images, spreadsheets and AI-generated notes on one canvas.</p>
+      <p>I built tools to turn spreadsheet data into charts, search notes by meaning and open the original PDF page from a citation in a summary.</p>
+    </div>
+    <figure>
+      <video muted loop playsinline controls preload="none" poster="media/canvas.jpg" src="media/canvas.mp4" aria-label="Arranging source files and analysis on the canvas, silent"></video>
+      <figcaption>prototype recording · files, charts and notes on one board</figcaption>
+    </figure>
+  </article>
+  <section id="playground">
+    <div class="index"><h2>drawing &amp; sound</h2>2025</div>
+    <div class="pair">
+  <article id="painter">
+    <div class="story">
+      <div class="meta">2025 &nbsp; / &nbsp; python</div>
+      <h2>Terminal Painter</h2>
+      <p>Terminal Painter is a Python drawing program for Kitty-compatible terminals. You can draw with the mouse, change the brush size and switch colors.</p>
+      <p>I used the Kitty Graphics Protocol to display the canvas and connected successive mouse positions to keep fast strokes continuous.</p>
+      <div class="links"><a href="https://github.com/anand-ts/terminal-painter">source ↗</a></div>
+    </div>
+    <figure>
+      <div class="demo paint" hidden>
+        <canvas width="760" height="346" tabindex="0" aria-label="Drawing surface. Drag to draw, or use arrow keys and hold Space to paint."></canvas>
+        <div class="tools">
+          <div id="palette" role="group" aria-label="Brush color"></div>
+          <label>size <input type="range" min="3" max="36" value="13" aria-label="Brush radius"></label>
+          <button id="clear">clear</button>
+        </div>
+      </div>
+      <video muted loop playsinline controls preload="none" poster="media/painter.jpg" src="media/painter.mp4" aria-label="Painting hello world and a smile in the terminal, silent"></video>
+      <figcaption><span>terminal recording · silent</span><button class="switch" hidden>try drawing ↗</button></figcaption>
+    </figure>
+  </article>
+  <article id="dancer">
+    <div class="story">
+      <div class="meta">2025 &nbsp; / &nbsp; web audio</div>
+      <h2>Dancer</h2>
+      <p>Dancer is a desktop music player and visualizer. It displays the frequencies in an audio file as animated bars, circles or particles during playback.</p>
+      <p>I built it with Tauri and the Web Audio API. The playback controls can be moved anywhere in the window.</p>
+      <div class="links"><a href="https://github.com/anand-ts/dancer">source ↗</a></div>
+    </div>
+    <figure>
+      <div class="demo sound" hidden>
+        <canvas width="800" height="380" aria-label="Live spectrum of a synthesized arpeggio"></canvas>
+        <div class="tools"><button id="play">▷ play sound</button><button id="view">switch to circle</button></div>
+      </div>
+      <video muted loop playsinline controls preload="none" poster="media/dancer.jpg" src="media/dancer.mp4" aria-label="Dancer changing from a spectrum to a circle and particles, silent"></video>
+      <figcaption><span>desktop recording · silent</span><button class="switch" hidden>try with sound ↗</button></figcaption>
+    </figure>
+  </article>
+
+    </div>
+  </section>
+  <section id="about">
+    <div>
+      <h2>about me</h2>
+      <p>at georgia tech i worked on running machine learning models inside database queries. for a computer vision course, i trained <a href="https://github.com/anand-ts/nerf-model-360-scene">a neural radiance field</a> to render a scene from different viewpoints.</p>
+      <p>i also contribute to open source projects, including <a href="https://github.com/wikimedia/wikipedia-ios/pull/5454">wikipedia for ios</a>.</p>
+      <div class="print-only"><a href="mailto:antka_00@icloud.com">antka_00@icloud.com</a> · <a href="https://github.com/anand-ts">github.com/anand-ts</a></div>
+    </div>
+    <figure class="type-art">
+      <canvas width="1160" height="860" tabindex="0" aria-label="Rotating sculpture of Anand Tsogtjargal’s name. Drag or use arrow keys to turn.">anand tsogtjargal</canvas>
+      <figcaption><button id="pause">pause Ⅱ</button></figcaption>
+    </figure>
+
+  </section>
+</main>
+<footer><a href="mailto:antka_00@icloud.com">antka_00@icloud.com</a><a href="https://github.com/anand-ts">github ↗</a><a href="#top">back to top ↑</a></footer>
+</body>
+</html>
